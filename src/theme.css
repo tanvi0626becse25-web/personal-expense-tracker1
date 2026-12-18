@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Ledgerly theme layer — aurora background, decorative shapes, glass surfaces.
+   Loaded last so it only restyles; no layout or behaviour is changed here.
+   Palette tokens live in :root (index.css) and html[data-theme='dark'] (features.css).
+   ========================================================================== */
+
+:root {
+  --bg-base: linear-gradient(135deg, #F4F1FF 0%, #EAF3FF 48%, #FFEFF5 100%);
+  --blob-a: rgba(124, 99, 255, .30);   /* violet */
+  --blob-b: rgba(14, 154, 167, .24);   /* teal */
+  --blob-c: rgba(255, 120, 160, .22);  /* rose */
+  --dot: rgba(91, 69, 214, .13);
+  --ring: rgba(91, 69, 214, .16);
+  --card-bg: rgba(255, 255, 255, .86);
+  --card-shadow: 0 1px 2px rgba(49, 36, 120, .05), 0 8px 24px -10px rgba(49, 36, 120, .18);
+  --brand-grad: linear-gradient(135deg, #6B52F0 0%, #4A36C4 100%);
+  --hero-grad: linear-gradient(135deg, #5B45D6 0%, #7A4BD8 45%, #0E9AA7 130%);
+}
+
+html[data-theme='dark'] {
+  --bg-base: linear-gradient(135deg, #100D26 0%, #15133A 55%, #1E1038 100%);
+  --blob-a: rgba(124, 99, 255, .30);
+  --blob-b: rgba(14, 154, 167, .20);
+  --blob-c: rgba(255, 90, 140, .16);
+  --dot: rgba(190, 180, 255, .09);
+  --ring: rgba(190, 180, 255, .13);
+  --card-bg: rgba(29, 25, 64, .86);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -12px rgba(0, 0, 0, .6);
+  --brand-grad: linear-gradient(135deg, #7E69F5 0%, #5A44D6 100%);
+  --hero-grad: linear-gradient(135deg, #3D2F9E 0%, #5A3BB0 50%, #0B6F7A 130%);
+}
+
+/* ---------- Page background: gradient + soft blobs + dot grid + rings ---------- */
+html { background: var(--paper); }
+body {
+  background: var(--bg-base);
+  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+}
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  background:
+    radial-gradient(520px 520px at 6% 8%,  var(--blob-a), transparent 70%),
+    radial-gradient(620px 620px at 96% 18%, var(--blob-b), transparent 70%),
+    radial-gradient(560px 560px at 78% 98%, var(--blob-c), transparent 70%),
+    radial-gradient(460px 460px at 14% 92%, var(--blob-b), transparent 72%);
+}
+body::after {
+  background:
+    radial-gradient(circle, var(--dot) 1.4px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(circle at 92% 6%,  transparent 118px, var(--ring) 119px, var(--ring) 120px, transparent 121px),
+    radial-gradient(circle at 92% 6%,  transparent 178px, var(--ring) 179px, var(--ring) 180px, transparent 181px),
+    radial-gradient(circle at 4% 96%,  transparent 138px, var(--ring) 139px, var(--ring) 140px, transparent 141px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.9) 100%);
+          mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.9) 100%);
+}
+#root { position: relative; z-index: 1; }
+
+/* Let the shared background show through every page wrapper */
+.app-shell,
+.home-v4,
+.hero-home,
+.auth-page,
+html[data-theme='dark'] .app-shell,
+html[data-theme='dark'] .home-v4,
+html[data-theme='dark'] .hero-home,
+html[data-theme='dark'] .auth-page { background: transparent; }
+.hero-home { border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent); }
+.section-alt,
+html[data-theme='dark'] .section-alt {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  border-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.site-footer { border-top-color: color-mix(in srgb, var(--border) 70%, transparent); }
+
+/* Public nav */
+.public-nav,
+html[data-theme='dark'] .public-nav {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.brand-mark { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 10px -3px rgba(91,69,214,.55); }
+
+/* ---------- Buttons ---------- */
+.btn-primary { background: var(--brand-grad); box-shadow: 0 6px 14px -6px rgba(91,69,214,.65); }
+.btn-primary:hover { background: linear-gradient(135deg, #5B45D6 0%, #3C2A9E 100%); box-shadow: 0 8px 18px -6px rgba(91,69,214,.7); }
+.btn-gold { background: linear-gradient(135deg, #14B0BD, #0B8791); }
+.btn-gold:hover { background: linear-gradient(135deg, #0E9AA7, #0A727B); }
+.btn-outline { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+
+/* ---------- Surfaces: soft glass cards ---------- */
+.panel,
+.stat-card,
+.tx-table-wrap,
+.dashboard-preview,
+.finance-board,
+.floating-card,
+.preview-transactions,
+.preview-chart,
+.summary-box,
+.date-chip,
+.small-chip,
+.tech-pill,
+.modal {
+  background: var(--card-bg);
+  border-color: color-mix(in srgb, var(--border) 85%, transparent);
+}
+.panel,
+.stat-card,
+.tx-table-wrap { box-shadow: var(--card-shadow); border-radius: 14px; }
+.dashboard-preview,
+.finance-board,
+.floating-card { box-shadow: 0 18px 40px -16px rgba(49, 36, 120, .35); }
+html[data-theme='dark'] .dashboard-preview,
+html[data-theme='dark'] .finance-board,
+html[data-theme='dark'] .floating-card { background: var(--card-bg); }
+
+.stat-card { border-top: 3px solid var(--primary); }
+.stat-card.expense { border-top-color: var(--expense); }
+.stat-card.gold { border-top-color: var(--gold); }
+.stat-card.balance { border-top-color: var(--income); }
+.stat-card.gold .value { color: var(--gold-dark); }
+
+.dashboard-insight { border-color: color-mix(in srgb, var(--border) 85%, transparent); border-radius: 14px; }
+.insight-mark { background: var(--brand-grad); }
+
+.app-header { border-bottom-color: color-mix(in srgb, var(--border-strong) 55%, transparent); }
+.app-header h1 { background: linear-gradient(90deg, var(--ink) 30%, var(--primary) 130%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+.bar-fill, .mini-track i { background: linear-gradient(90deg, #6B52F0, #0E9AA7); }
+.bar-fill.over { background: linear-gradient(90deg, #F2708F, #E0476E); }
+.preview-bars i, .chart-bars-v4 i { background: linear-gradient(180deg, #7A62F5, #0E9AA7); }
+.eyebrow, .panel-kicker { color: var(--gold-dark); }
+html[data-theme='dark'] .eyebrow, html[data-theme='dark'] .panel-kicker { color: var(--gold); }
+.panel-link:hover { color: var(--gold-dark); }
+
+/* Inputs */
+.field input, .field select,
+.toolbar input[type=text], .toolbar input[type=date], .toolbar select {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-color: var(--border-strong);
+}
+.field input:focus, .field select:focus,
+.toolbar input:focus, .toolbar select:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* ---------- Sidebar: deep indigo with soft glows ---------- */
+.app-sidebar {
+  background:
+    radial-gradient(220px 220px at 105% 4%,  rgba(14,154,167,.38), transparent 70%),
+    radial-gradient(240px 240px at -20% 96%, rgba(255,120,160,.26), transparent 70%),
+    var(--sidebar-bg);
+  box-shadow: 6px 0 30px -12px rgba(30, 20, 90, .5);
+  z-index: 30; /* keeps the notification panel above page content */
+}
+.sidebar-brand .brand-mark { background: linear-gradient(135deg, #FF7FA0, #E0476E); }
+.app-nav a:hover { background: rgba(255,255,255,.09); }
+.app-nav a.active {
+  background: linear-gradient(90deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+  border-left-color: #4FD8E3;
+}
+.app-nav a.active .nav-icon { color: #7CE6EE; }
+.sidebar-note-mark { background: linear-gradient(135deg, #4FD8E3, #7A62F5); color: #fff; }
+.user-avatar { background: linear-gradient(135deg, #C8BFFF, #9FE7EC); color: #2A1F6B; }
+
+/* ---------- Auth pages ---------- */
+.auth-side {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(360px 360px at 100% 0%,  rgba(79,216,227,.45), transparent 68%),
+    radial-gradient(320px 320px at 0% 100%,  rgba(255,127,160,.38), transparent 68%),
+    var(--hero-grad);
+}
+.auth-side::before,
+.auth-side::after { content: ''; position: absolute; border-radius: 50%; pointer-events: none; }
+.auth-side::before { width: 340px; height: 340px; right: -120px; bottom: 80px; border: 1.5px solid rgba(255,255,255,.22); box-shadow: 0 0 0 46px rgba(255,255,255,.05), 0 0 0 92px rgba(255,255,255,.035); }
+.auth-side::after  { width: 120px; height: 120px; left: 12%; top: 46%; background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,0)); }
+.auth-side > * { position: relative; z-index: 1; }
+.auth-form-wrap {
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+}
+.auth-form {
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-radius: 20px;
+  padding: 36px 34px;
+  box-shadow: 0 24px 50px -24px rgba(49, 36, 120, .35);
+}
+
+/* ---------- Home / marketing accents ---------- */
+.cta-band { background: var(--hero-grad); box-shadow: 0 20px 40px -20px rgba(91,69,214,.6); position: relative; overflow: hidden; }
+.cta-band::after { content: ''; position: absolute; right: -60px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.22), transparent 70%); pointer-events: none; }
+.cta-band .eyebrow { color: #9FF0F6; }
+.preview-balance, .savings-card { background: var(--hero-grad); }
+
+/* ---------- Notification tab: matches the new palette ---------- */
+.sidebar-tool-button:hover,
+.sidebar-tool-button[aria-expanded='true'] { background: rgba(255,255,255,.12); }
+.notification-count {
+  background: linear-gradient(135deg, #FF7FA0, #E0476E);
+  box-shadow: 0 0 0 2px rgba(42, 31, 107, .9);
+}
+.notification-panel,
+html[data-theme='dark'] .notification-panel {
+  background:
+    radial-gradient(260px 160px at 100% 0%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%),
+    radial-gradient(240px 160px at 0% 100%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -18px rgba(42, 31, 107, .5), 0 2px 6px rgba(42, 31, 107, .12);
+}
+.notification-panel-head {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, var(--surface)), color-mix(in srgb, var(--teal) 12%, var(--surface)));
+  border-bottom-color: color-mix(in srgb, var(--primary) 20%, var(--border));
+}
+.notification-panel-head strong { color: var(--ink); font-family: var(--font-display); font-size: 1rem; }
+.notification-mark-all { color: var(--primary); padding: 5px 10px; border-radius: 99px; background: var(--primary-soft); transition: background .15s ease; }
+.notification-mark-all:hover { background: color-mix(in srgb, var(--primary) 22%, var(--surface)); }
+.notification-item { border-bottom-color: var(--row-line); transition: background .15s ease; }
+.notification-item:not(.is-read) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 9%, transparent), transparent 85%);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.notification-item:hover { background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.notification-kind { color: var(--primary); background: var(--primary-soft); }
+.notification-kind.renewal { color: var(--orange); background: var(--orange-soft); }
+.notification-kind.budget { color: var(--expense); background: var(--expense-soft); }
+.notification-dismiss:hover { color: var(--expense); }
+.notification-empty { color: var(--muted); }
+.notification-list::-webkit-scrollbar { width: 8px; }
+.notification-list::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 30%, transparent); border-radius: 8px; }
+
+/* ---------- Small screens: lighter shapes ---------- */
+@media (max-width: 760px) {
+  body::before {
+    background:
+      radial-gradient(340px 340px at 0% 0%,   var(--blob-a), transparent 70%),
+      radial-gradient(360px 360px at 100% 40%, var(--blob-b), transparent 70%),
+      radial-gradient(340px 340px at 40% 100%, var(--blob-c), transparent 70%);
+  }
+  .auth-side::before { width: 220px; height: 220px; right: -90px; }
+  .auth-side::after { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .notification-item { transition-property: transform, background, border-color, box-shadow; }
+}
+
+/* Number filters (Min / Max) styled like the other toolbar fields */
+.toolbar input[type=number] {
+  min-height: 37px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 7px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink-soft); font-size: .75rem;
+}
+.toolbar input[type=number]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+
+/* Mobile: keep the top nav row inside the viewport (it scrolls sideways itself) */
+@media (max-width: 760px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .app-sidebar { min-width: 0; }
+  .app-nav { overflow-x: auto; scrollbar-width: none; }
+  .app-nav::-webkit-scrollbar { display: none; }
+}
